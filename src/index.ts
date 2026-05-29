@@ -40,6 +40,9 @@ const parseParams = (el: Element) => {
   return { org, limit, status };
 };
 
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 async function init(selector = "[data-bounty-org]") {
   try {
     const container = document.querySelector(selector);
@@ -74,15 +77,15 @@ async function init(selector = "[data-bounty-org]") {
     bounties.forEach((bounty) => {
       container.innerHTML += `
         <a
-          href="${bounty.task.url}"
+          href="${esc(bounty.task.url)}"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           class="bounty-card"
         >
           <div class="bounty-content">
-            <div class="bounty-reward">${bounty.reward_formatted}</div>
-            <div class="bounty-issue">${bounty.task.repo_name}#${bounty.task.number}</div>
-            <div class="bounty-title">${bounty.task.title}</div>
+            <div class="bounty-reward">${esc(bounty.reward_formatted ?? "")}</div>
+            <div class="bounty-issue">${esc(bounty.task.repo_name)}#${bounty.task.number}</div>
+            <div class="bounty-title">${esc(bounty.task.title)}</div>
           </div>
         </a>
       `;
@@ -96,8 +99,17 @@ async function init(selector = "[data-bounty-org]") {
 if (typeof window !== "undefined") {
   (window as any).Algora = { algora, init };
 
-  // Auto-initialize when script loads
-  if (document.readyState === "loading") {
+  // Skip auto-init in sandboxed iframes without allow-same-origin
+  // (location.origin is "null" in that context)
+  if (location.origin === "null") {
+    console.warn("Algora SDK: sandboxed iframe detected without allow-same-origin; call Algora.init() manually after postMessage handshake");
+    window.addEventListener("message", (e) => {
+      if (e.data?.type === "algora:init") {
+        const selector = typeof e.data.selector === "string" ? e.data.selector : undefined;
+        init(selector);
+      }
+    });
+  } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => init());
   } else {
     init();
