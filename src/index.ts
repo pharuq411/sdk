@@ -106,17 +106,25 @@ if (typeof window !== "undefined") {
   // Skip auto-init in sandboxed iframes without allow-same-origin
   // (location.origin is "null" in that context)
   if (location.origin === "null") {
-    console.warn("Algora SDK: sandboxed iframe detected without allow-same-origin; call Algora.init() manually after postMessage handshake");
-    window.addEventListener("message", (e) => {
+    const onMessage = (e: MessageEvent) => {
+      // Sandboxed iframes receive messages with origin "null" — accept them.
+      // For non-sandboxed callers, restrict to the actual parent origin.
+      const isSandboxedParent = e.origin === "null" || e.origin === "";
+      const isTrustedParent = isSandboxedParent || e.source === window.parent;
+      if (!isTrustedParent) return;
+
       if (e.data?.type === "algora:init") {
         const selector = typeof e.data.selector === "string" ? e.data.selector : undefined;
         init(selector);
-      }
-      if (e.data?.type === "algora:init-kyc") {
+      } else if (e.data?.type === "algora:init-kyc") {
         const selector = typeof e.data.selector === "string" ? e.data.selector : undefined;
         initKyc(selector);
       }
-    });
+    };
+    window.addEventListener("message", onMessage);
+    // Signal to the host page that the SDK is ready to receive commands.
+    // Use "*" because the iframe has no origin and cannot target a specific one.
+    try { window.parent.postMessage({ type: "algora:ready" }, "*"); } catch (_) { /* cross-origin parent blocked */ }
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => { init(); initKyc(); });
   } else {
