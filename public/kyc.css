@@ -1,0 +1,400 @@
+.kyc-wizard {
+  --gray-100: 210, 40%, 96%;
+  --gray-200: 214, 32%, 91%;
+  --gray-300: 213, 27%, 84%;
+  --gray-400: 215, 20%, 65%;
+  --gray-500: 215, 16%, 47%;
+  --gray-600: 215, 19%, 35%;
+  --gray-700: 215, 25%, 27%;
+  --gray-800: 217, 33%, 17%;
+  --gray-900: 222, 47%, 11%;
+  --accent-500: 239, 84%, 67%;
+  --accent-600: 243, 75%, 59%;
+  --accent-700: 245, 58%, 51%;
+  --green-400: 158, 64%, 52%;
+  --green-500: 160, 84%, 39%;
+  --red-500: 0, 84%, 60%;
+
+  font-family: inherit;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  color: hsl(var(--gray-900));
+}
+
+/* ── Step indicator ── */
+.kyc-steps {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.kyc-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.kyc-step__dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 2px solid hsl(var(--gray-300));
+  background: white;
+  color: hsl(var(--gray-500));
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.kyc-step--active .kyc-step__dot {
+  border-color: hsl(var(--accent-600));
+  background: hsl(var(--accent-600));
+  color: white;
+}
+
+.kyc-step--done .kyc-step__dot {
+  border-color: hsl(var(--green-500));
+  background: hsl(var(--green-500));
+  color: white;
+}
+
+.kyc-step__label {
+  font-size: 0.7rem;
+  color: hsl(var(--gray-500));
+  white-space: nowrap;
+}
+
+.kyc-step--active .kyc-step__label {
+  color: hsl(var(--accent-600));
+  font-weight: 600;
+}
+
+.kyc-step--done .kyc-step__label {
+  color: hsl(var(--green-500));
+}
+
+.kyc-step__line {
+  flex: 1;
+  height: 2px;
+  background: hsl(var(--gray-200));
+  margin: 0 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+/* ── Body ── */
+.kyc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.kyc-body--center {
+  align-items: center;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.kyc-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: hsl(var(--gray-900));
+}
+
+.kyc-subtitle {
+  font-size: 0.875rem;
+  color: hsl(var(--gray-500));
+  margin: 0;
+}
+
+/* ── Document type selection ── */
+.kyc-doc-types {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .kyc-doc-types {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kyc-doc-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.25rem 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid hsl(var(--gray-200));
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.kyc-doc-btn:hover {
+  border-color: hsl(var(--accent-500));
+  background: hsla(var(--accent-500), 0.04);
+  transform: translateY(-1px);
+}
+
+.kyc-doc-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.kyc-doc-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: hsl(var(--gray-800));
+}
+
+.kyc-doc-sides {
+  font-size: 0.75rem;
+  color: hsl(var(--gray-400));
+}
+
+/* ── Upload slots ── */
+.kyc-upload-slots {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 480px) {
+  .kyc-upload-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kyc-upload-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kyc-upload-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: hsl(var(--gray-600));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kyc-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  border-radius: 0.75rem;
+  border: 2px dashed hsl(var(--gray-300));
+  background: hsl(var(--gray-100));
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: hsl(var(--gray-500));
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 120px;
+}
+
+.kyc-upload-area:hover,
+.kyc-upload-area--drag {
+  border-color: hsl(var(--accent-500));
+  background: hsla(var(--accent-500), 0.04);
+  color: hsl(var(--accent-600));
+}
+
+.kyc-upload-icon {
+  font-size: 1.5rem;
+}
+
+.kyc-file-input {
+  display: none;
+}
+
+.kyc-upload-preview {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 2px solid hsl(var(--gray-200));
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--gray-100));
+}
+
+.kyc-upload-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.kyc-upload-pdf {
+  font-size: 0.85rem;
+  color: hsl(var(--gray-600));
+  padding: 1rem;
+  text-align: center;
+  word-break: break-all;
+}
+
+.kyc-upload-remove {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: none;
+  background: hsla(var(--gray-900), 0.6);
+  color: white;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ── Confirm step ── */
+.kyc-confirm-doc {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--gray-100));
+  border: 1px solid hsl(var(--gray-200));
+}
+
+.kyc-confirm-icon {
+  font-size: 1.5rem;
+}
+
+.kyc-confirm-type {
+  font-weight: 600;
+  color: hsl(var(--gray-800));
+}
+
+.kyc-confirm-files {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .kyc-confirm-files {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kyc-confirm-file {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.kyc-confirm-side {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(var(--gray-500));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kyc-confirm-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid hsl(var(--gray-200));
+}
+
+.kyc-confirm-filename {
+  font-size: 0.85rem;
+  color: hsl(var(--gray-600));
+  word-break: break-all;
+}
+
+/* ── Done step ── */
+.kyc-done-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+/* ── Actions ── */
+.kyc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.kyc-btn {
+  padding: 0.55rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, opacity 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.kyc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kyc-btn--primary {
+  background: hsl(var(--accent-600));
+  color: white;
+}
+
+.kyc-btn--primary:not(:disabled):hover {
+  background: hsl(var(--accent-700));
+}
+
+.kyc-btn--ghost {
+  background: hsl(var(--gray-100));
+  color: hsl(var(--gray-700));
+  border: 1px solid hsl(var(--gray-200));
+}
+
+.kyc-btn--ghost:not(:disabled):hover {
+  background: hsl(var(--gray-200));
+}
+
+/* ── Error ── */
+.kyc-error {
+  font-size: 0.85rem;
+  color: hsl(var(--red-500));
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  background: hsla(var(--red-500), 0.08);
+  border: 1px solid hsla(var(--red-500), 0.2);
+}
+
+/* ── Spinner ── */
+@keyframes kyc-spin {
+  to { transform: rotate(360deg); }
+}
+
+.kyc-spinner {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: kyc-spin 0.6s linear infinite;
+}

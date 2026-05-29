@@ -2,6 +2,10 @@ import { createTRPCProxyClient, httpBatchLink } from "@trpc/client";
 import { type inferRouterInputs, type inferRouterOutputs } from "@trpc/server";
 import superjson from "superjson";
 import { type API } from "types/api";
+import { initKyc } from "./kyc";
+
+export { initKyc };
+export type { KycDocType, KycFile, KycSubmission } from "./kyc";
 
 export type AlgoraInput = inferRouterInputs<API>;
 export type AlgoraOutput = inferRouterOutputs<API>;
@@ -97,7 +101,7 @@ async function init(selector = "[data-bounty-org]") {
 
 // Export for IIFE bundle
 if (typeof window !== "undefined") {
-  (window as any).Algora = { algora, init };
+  (window as any).Algora = { algora, init, initKyc };
 
   // Skip auto-init in sandboxed iframes without allow-same-origin
   // (location.origin is "null" in that context)
@@ -108,10 +112,15 @@ if (typeof window !== "undefined") {
         const selector = typeof e.data.selector === "string" ? e.data.selector : undefined;
         init(selector);
       }
+      if (e.data?.type === "algora:init-kyc") {
+        const selector = typeof e.data.selector === "string" ? e.data.selector : undefined;
+        initKyc(selector);
+      }
     });
   } else if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => init());
+    document.addEventListener("DOMContentLoaded", () => { init(); initKyc(); });
   } else {
     init();
+    initKyc();
   }
 }
