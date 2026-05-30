@@ -107,24 +107,23 @@ if (typeof window !== "undefined") {
   // (location.origin is "null" in that context)
   if (location.origin === "null") {
     const onMessage = (e: MessageEvent) => {
-      // Sandboxed iframes receive messages with origin "null" — accept them.
-      // For non-sandboxed callers, restrict to the actual parent origin.
-      const isSandboxedParent = e.origin === "null" || e.origin === "";
-      const isTrustedParent = isSandboxedParent || e.source === window.parent;
-      if (!isTrustedParent) return;
+      // Always verify the message comes from the direct parent window.
+      // In sandboxed iframes, e.origin is "null" so we cannot rely on origin
+      // alone — e.source is the only safe identity check available.
+      if (e.source !== window.parent) return;
 
       if (e.data?.type === "algora:init") {
         const selector = typeof e.data.selector === "string" ? e.data.selector : undefined;
-        init(selector);
+        void init(selector);
       } else if (e.data?.type === "algora:init-kyc") {
         const selector = typeof e.data.selector === "string" ? e.data.selector : undefined;
         initKyc(selector);
       }
     };
     window.addEventListener("message", onMessage);
-    // Signal to the host page that the SDK is ready to receive commands.
-    // Use "*" because the iframe has no origin and cannot target a specific one.
-    try { window.parent.postMessage({ type: "algora:ready" }, "*"); } catch (_) { /* cross-origin parent blocked */ }
+    // Signal to the host that the SDK is ready to receive algora:init.
+    // Must use "*" — sandboxed iframe has no origin to target specifically.
+    try { window.parent.postMessage({ type: "algora:ready" }, "*"); } catch (_) { /* no-op if parent is unreachable */ }
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => { init(); initKyc(); });
   } else {
